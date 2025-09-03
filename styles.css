@@ -1,0 +1,44 @@
+/* Arial everywhere */
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin:0; background:#fafafa; color:#222; }
+header { padding: 16px; background:#fff; position: sticky; top: 0; z-index: 3; border-bottom: 1px solid #e5e5e5;}
+h1 { margin: 0 0 8px 0; text-align:center; font-weight:700; }
+.controls-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+
+main { display:grid; grid-template-columns: 420px 1fr; gap: 16px; padding: 16px; }
+.panel { background:#fff; padding:12px; border:1px solid #e5e5e5; border-radius:8px; margin-bottom:12px; }
+.panel h2 { margin: 6px 0 10px; }
+.panel .row { display:flex; gap:8px; flex-wrap:wrap; }
+.list { display:flex; flex-direction:column; gap:6px; margin-top:8px; max-height:240px; overflow:auto; }
+.list .item { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border:1px solid #ddd; background:#fcfcfc; border-radius:8px;}
+.list .item .left { display:flex; align-items:center; gap:8px;}
+.item .color { width:18px; height:18px; border-radius:4px; border:1px solid #999; }
+.item button { padding:4px 8px; }
+
+.employees .badge { padding:4px 8px; border-radius:8px; border:1px solid #999; cursor:grab; }
+
+.schedule-section { background:#fff; padding:12px; border:1px solid #e5e5e5; border-radius:8px; }
+#scheduleContainer { overflow:auto; }
+
+table.schedule { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.schedule th, .schedule td { border:1px solid #999; padding:4px; min-width:110px; vertical-align:top; background:#fff; }
+.schedule th { background:#f0f0f0; position:sticky; top:0; z-index:2; }
+.schedule .pos-col { position: sticky; left: 0; z-index: 1; background:#f0f0f0; min-width:180px;}
+.schedule .subcol { font-size: 12px; color:#555; text-align:center; }
+tr:nth-child(even) td { background:#fbfbfb; }
+tr:nth-child(odd) td { background:#fff; }
+
+.cell { min-height:72px; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; }
+.tag { display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:10px; border:1px solid #3333; cursor:default; user-select:none; }
+.tag .x { cursor:pointer; font-weight:bold; }
+.tag.locked-change { outline:2px solid #c00; }
+
+.legend { margin-top:8px; color:#555; }
+
+footer { padding: 0 16px 24px; }
+.balances-table h3 { margin: 12px 0 8px; }
+#balancesTable table { width:100%; border-collapse:collapse; background:#fff; }
+#balancesTable th, #balancesTable td { border:1px solid #ddd; padding:6px; text-align:center; }
+#balancesTable th { background:#f7f7f7; }
+.hint { color:#666; font-size:12px; }
+button { cursor:pointer; }

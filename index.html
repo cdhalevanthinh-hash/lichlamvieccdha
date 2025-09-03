@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lịch làm việc khoa CĐHA</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
+  <!-- libs for export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><strong>Lịch làm việc khoa CĐHA</strong></h1>
+      <div class="controls-row">
+        <label>Bắt đầu tuần: <input type="date" id="weekStart"></label>
+        <button id="btnCreateWeek">Tạo tuần</button>
+        <button id="btnPrevWeek">◀ Tuần trước</button>
+        <button id="btnNextWeek">Tuần sau ▶</button>
+        <button id="btnLockWeek">Chốt tuần</button>
+        <button id="btnUnlockWeek">Mở khóa (quản trị)</button>
+        <button id="btnExportPDF">Xuất PDF</button>
+        <button id="btnExportJPG">Xuất JPG</button>
+        <button id="btnDeleteDay">Xóa 1 ngày</button>
+        <button id="btnDeletePosition">Xóa 1 vị trí</button>
+        <button id="btnDeleteWeek">Xóa cả tuần</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="config">
+        <div class="panel">
+          <h2>Vị trí làm việc</h2>
+          <div class="row">
+            <input type="text" id="posName" placeholder="Tên vị trí..."/>
+            <input type="color" id="posColor" value="#f0f0f0" title="Màu nền vị trí"/>
+            <button id="btnAddPos">Thêm vị trí</button>
+          </div>
+          <div id="posList" class="list"></div>
+          <p class="hint">Hai vị trí cố định: <b>Nghỉ bù</b>, <b>Nghỉ phép</b> (không xóa được).</p>
+        </div>
+
+        <div class="panel">
+          <h2>Nhân viên</h2>
+          <div class="row">
+            <input type="text" id="empName" placeholder="Họ tên..."/>
+            <input type="color" id="empColor" value="#87CEFA" title="Màu thẻ tên"/>
+            <button id="btnAddEmp">Thêm nhân viên</button>
+          </div>
+          <div id="empList" class="list employees"></div>
+
+          <div class="balances">
+            <h3>Ngày bù / Ngày phép (có hiệu lực từ...)</h3>
+            <div class="row">
+              <select id="balanceEmp"></select>
+              <label>Ngày bù: <input type="number" id="compDays" step="0.5" min="-999" max="999"></label>
+              <label>Ngày phép: <input type="number" id="leaveDays" step="0.5" min="-999" max="999"></label>
+              <label>Hiệu lực từ: <input type="date" id="effectiveDate"></label>
+              <button id="btnUpdateBalance">Cập nhật</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Thống kê</h2>
+          <div class="row">
+            <button id="btnWeeklyStats">Thống kê tuần</button>
+            <button id="btnMonthlyStats">Thống kê tháng</button>
+          </div>
+          <div id="stats"></div>
+        </div>
+      </section>
+
+      <section class="schedule-section">
+        <div id="scheduleContainer">
+          <table id="scheduleTable" class="schedule"></table>
+        </div>
+        <div class="legend">
+          <p>Kéo thả tên nhân viên vào từng ô (tối đa 4 người/ô). Nhấn vào thẻ để xóa khỏi ô.</p>
+          <p>Ô bị chỉnh sau khi chốt sẽ có viền đậm.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="balances-table">
+        <h3>Bảng ngày bù / ngày phép (tự cập nhật)</h3>
+        <div id="balancesTable"></div>
+      </div>
+      <div class="ref">
+        <details>
+          <summary>Hình tham khảo (mẫu gốc)</summary>
+          <img src="assets/reference.jpg" alt="Mẫu tham khảo" style="max-width:100%"/>
+        </details>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
